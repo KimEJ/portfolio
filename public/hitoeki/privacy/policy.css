@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light dark;
+  color: CanvasText;
+  background: Canvas;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  font: -apple-system-body;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+main {
+  max-width: 42em;
+  margin-inline: auto;
+  padding: 1.5em clamp(1rem, 5vw, 2rem) 3em;
+}
+
+h1 {
+  margin: 0 0 0.35em;
+  font-size: 1.7em;
+  line-height: 1.25;
+}
+
+h2 {
+  margin: 1.6em 0 0.45em;
+  font-size: 1.2em;
+  line-height: 1.35;
+}
+
+p {
+  margin: 0 0 0.85em;
+}
+
+.updated {
+  font-size: 0.9em;
+}
+
+.languages {
+  list-style: none;
+  padding: 0;
+}
+
+.languages a {
+  display: block;
+  padding-block: 0.55em;
+}
