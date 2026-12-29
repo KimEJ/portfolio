@@ -10,7 +10,7 @@ platforms: ["web", "desktop"]
 cover: "/projects/openjtd/editor.png"
 images: [{"src": "/projects/openjtd/editor.png", "alt": "Nihime에서 세로쓰기로 연 일본어 문서"}, {"src": "/projects/openjtd/writing-ja.png", "alt": "한자에 읽는 법을 달고 두 자리 숫자를 가로로 배치한 세로쓰기 본문"}]
 links: [{"label": "웹에서 Nihime 실행", "url": "https://openjtd.github.io/nihime/"}, {"label": "Nihime 소스", "url": "https://github.com/OpenJTD/nihime"}, {"label": "rjtd 소스", "url": "https://github.com/OpenJTD/rjtd"}, {"label": "OpenJTD 명세", "url": "https://github.com/OpenJTD/spec"}]
-metrics: [{"value": "3종", "label": "rjtd가 읽는 이치타로 문서 형식 · JTD, JTT, JTTC"}, {"value": "2종", "label": "Nihime에서 편집하고 저장하는 형식 · JTD, ODT"}, {"value": "4개 환경", "label": "브라우저, Windows, macOS, Linux에서 실행"}]
+metrics: [{"value": "4종", "label": "JTD·ODT 읽기·편집·저장, JTT·JTTC 불러오기"}, {"value": "7개", "label": "OpenJTD의 코드·명세·검증 자료를 활용한 외부 오픈소스 프로젝트"}, {"value": "4개 환경", "label": "브라우저, Windows, macOS, Linux에서 실행"}]
 code: "EJ105"
 status: {"label": "오픈소스 공개", "tone": "go"}
 ---
@@ -35,6 +35,7 @@ rjtd를 바탕으로 만든 워드프로세서입니다. 파일을 서버로 보
 
 ## 소스 코드와 검증 자료의 활용
 
+- [EZPZ File JTD](https://github.com/ezpzfile/ezpzfile-jtd/blob/main/NOTICE)는 OpenJTD와 Tika-JTD의 공개 연구를 참고해 브라우저에서 JTD를 열고 편집·저장하는 워드프로세서를 개발했습니다.
 - [Shiki Platform](https://github.com/imanect-labs/shiki-platform/blob/main/docs/jtd/fork-policy.md)은 OpenJTD를 자체 저장소로 포크해 `rjtd-core`로 파일 구조를 읽고 본문을 분석합니다.
 - [Qolédé](https://github.com/qolede/qolede/blob/main/docs/changes/7131.md)는 OpenJTD의 JTD 표본과 참조 PDF를 대조해 후리가나가 한자보다 길 때 글자 간격을 조정하고 회귀 테스트를 추가했습니다.
 - [pdfcook](https://github.com/oyh1428/pdfcook)은 rjtd의 WebAssembly 모듈을 이용해 브라우저에서 JTD를 PDF로 변환하는 실험 기능을 구현했습니다.

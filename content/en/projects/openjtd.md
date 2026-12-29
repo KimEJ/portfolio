@@ -10,7 +10,7 @@ platforms: ["web", "desktop"]
 cover: "/projects/openjtd/editor.png"
 images: [{"src": "/projects/openjtd/editor.png", "alt": "A Japanese document in vertical columns in Nihime"}, {"src": "/projects/openjtd/writing-ja.png", "alt": "Ruby annotations and horizontal digits within vertical text"}]
 links: [{"label": "Launch Nihime", "url": "https://openjtd.github.io/nihime/"}, {"label": "Nihime source", "url": "https://github.com/OpenJTD/nihime"}, {"label": "rjtd source", "url": "https://github.com/OpenJTD/rjtd"}, {"label": "OpenJTD specification", "url": "https://github.com/OpenJTD/spec"}]
-metrics: [{"value": "3 formats", "label": "Ichitaro files read by rjtd · JTD, JTT and JTTC"}, {"value": "2 formats", "label": "Nihime edits and saves JTD and ODT"}, {"value": "4 platforms", "label": "Nihime runs in browsers and on Windows, macOS and Linux"}]
+metrics: [{"value": "4 formats", "label": "Open, edit and save JTD and ODT. Import JTT and JTTC."}, {"value": "7 projects", "label": "External open-source projects using OpenJTD code, research or test files"}, {"value": "4 platforms", "label": "Nihime runs in browsers and on Windows, macOS and Linux"}]
 code: "EJ105"
 status: {"label": "Open source", "tone": "go"}
 ---
@@ -35,6 +35,7 @@ Fonts, page breaks and object positions can differ from Ichitaro. Password-prote
 
 ## Reusing code and test documents
 
+- [EZPZ File JTD](https://github.com/ezpzfile/ezpzfile-jtd/blob/main/NOTICE) drew on published research from OpenJTD and Tika-JTD to build a browser editor that opens, edits and saves JTD files.
 - [Shiki Platform](https://github.com/imanect-labs/shiki-platform/blob/main/docs/jtd/fork-policy.md) maintains a fork of OpenJTD and uses `rjtd-core` to read file structures and tokenize text.
 - [Qolédé](https://github.com/qolede/qolede/blob/main/docs/changes/7131.md) used OpenJTD samples and reference PDFs to correct kanji spacing when ruby text extends beyond the base characters, then added a regression test.
 - [pdfcook](https://github.com/oyh1428/pdfcook) uses rjtd’s WebAssembly module for experimental JTD-to-PDF conversion in the browser.

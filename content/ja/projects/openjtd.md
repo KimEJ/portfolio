@@ -10,7 +10,7 @@ platforms: ["web", "desktop"]
 cover: "/projects/openjtd/editor.png"
 images: [{"src": "/projects/openjtd/editor.png", "alt": "二姫で縦書きの文書を開いた画面"}, {"src": "/projects/openjtd/writing-ja.png", "alt": "漢字にルビを振り、2桁の数字を縦中横で組んだ本文"}]
 links: [{"label": "ブラウザーで二姫を開く", "url": "https://openjtd.github.io/nihime/"}, {"label": "二姫のソース", "url": "https://github.com/OpenJTD/nihime"}, {"label": "rjtdのソース", "url": "https://github.com/OpenJTD/rjtd"}, {"label": "OpenJTD仕様書", "url": "https://github.com/OpenJTD/spec"}]
-metrics: [{"value": "3形式", "label": "rjtdで読み込める一太郎文書 · JTD、JTT、JTTC"}, {"value": "2形式", "label": "二姫で編集・保存できる文書 · JTD、ODT"}, {"value": "4環境", "label": "ブラウザー、Windows、macOS、Linuxで動作"}]
+metrics: [{"value": "4形式", "label": "JTD・ODTは読み込み・編集・保存、JTT・JTTCは読み込みに対応"}, {"value": "7件", "label": "OpenJTDのコード・仕様・検証資料を活用した外部のオープンソースプロジェクト"}, {"value": "4環境", "label": "ブラウザー、Windows、macOS、Linuxで動作"}]
 code: "EJ105"
 status: {"label": "ソース公開中", "tone": "go"}
 ---
@@ -35,6 +35,7 @@ rjtdを使った日本語ワープロです。文書をサーバーに送らず�
 
 ## ソースコードと検証資料の活用
 
+- [EZPZ File JTD](https://github.com/ezpzfile/ezpzfile-jtd/blob/main/NOTICE) はOpenJTDとTika-JTDの公開資料を参考に、ブラウザーでJTDを開いて編集・保存できるワープロを開発しました。
 - [Shiki Platform](https://github.com/imanect-labs/shiki-platform/blob/main/docs/jtd/fork-policy.md) はOpenJTDを自らのリポジトリに取り込み、`rjtd-core` でファイル構造を読み、本文をトークンに分解しています。
 - [Qolédé](https://github.com/qolede/qolede/blob/main/docs/changes/7131.md) はOpenJTDの検証用文書と参照PDFを照合し、ルビが親文字より長い場合の字間を修正して回帰テストを追加しました。
 - [pdfcook](https://github.com/oyh1428/pdfcook) は、rjtdのWebAssemblyモジュールを使い、ブラウザー上でJTDをPDFに変換する実験的な機能を実装しています。
