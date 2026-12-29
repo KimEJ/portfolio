@@ -3,25 +3,17 @@ kind: "personal"
 tier: "featured"
 order: 10
 title: "OpenJTD · rjtd & Nihime"
-summary: "ibisOffice、Weavon、KUKANが活用した一太郎の文書形式の解析成果と、Rust製エンジンrjtd"
+summary: "一太郎の文書形式を解析し、オープンソースのRust製エンジンrjtdと日本語ワープロ「二姫」を開発しました。"
 role: "文書形式の解析、rjtdとNihimeの開発"
 stack: ["Rust", "WebAssembly", "CFB/OLE"]
 platforms: ["web", "desktop"]
 cover: "/projects/openjtd/editor.png"
 images: [{"src": "/projects/openjtd/editor.png", "alt": "二姫で縦書きの文書を開いた画面"}, {"src": "/projects/openjtd/writing-ja.png", "alt": "漢字にルビを振り、2桁の数字を縦中横で組んだ本文"}]
 links: [{"label": "ブラウザーで二姫を開く", "url": "https://openjtd.github.io/nihime/"}, {"label": "二姫のソース", "url": "https://github.com/OpenJTD/nihime"}, {"label": "rjtdのソース", "url": "https://github.com/OpenJTD/rjtd"}, {"label": "OpenJTD仕様書", "url": "https://github.com/OpenJTD/spec"}]
-metrics: [{"value": "DOCX", "label": "ibisOffice · JTDの原本を残して変換・編集"}, {"value": "Rust", "label": "Weavon · 文書変換用のJTDリーダーを実装"}, {"value": "24件", "label": "KUKAN · 表示の比較に使った自治体の公開様式"}]
+metrics: [{"value": "3形式", "label": "rjtdで読み込める一太郎文書 · JTD、JTT、JTTC"}, {"value": "2形式", "label": "二姫で編集・保存できる文書 · JTD、ODT"}, {"value": "4環境", "label": "ブラウザー、Windows、macOS、Linuxで動作"}]
 code: "EJ105"
 status: {"label": "ソース公開中", "tone": "go"}
 ---
-
-## 公開した解析結果が他の製品でどう使われたか
-
-**ibisOffice** はOpenJTDのRFC 0003と0009を参考に、[JTDの読み込み機能](https://github.com/ibisjp/ibis-office/blob/v0.8.14/crates/ibis-jtd/src/lib.rs)を独自に実装しました。[v0.8.10から](https://github.com/ibisjp/ibis-office/issues/80#issuecomment-7256565630)一太郎文書を読み取り専用で開くことも、原本を残したままDOCXに変換して編集することもできます。
-
-**Weavon** はRust製の文書変換ツールです。開発チームは[OpenJTDを含む3つのプロジェクトの公開資料](https://github.com/weavon/weavon/blob/v0.3.3/plugins/packs/regional/NOTICE.md)を参考に、[JTDリーダー](https://github.com/weavon/weavon/blob/v0.3.3/plugins/packs/regional/src/jtd/mod.rs)を独自に実装しました。本文と文書のプロパティを読み取り、変換に使う共通の文書構造に移します。
-
-**KUKAN** はデータカタログの検索と原本表示に、それぞれ別の仕組みを採用しました。検索用の[テキスト抽出処理](https://github.com/kukan-project/kukan/blob/main/apps/worker/src/pipeline/interpret/document/legacy/jtd.ts)はRFC 0003をもとにTypeScriptで実装し、[公的機関の文書5件でrjtdと抽出結果を比較](https://github.com/kukan-project/kukan/blob/main/docs/adr/jp/051-ichitaro-text-extraction.md)しました。原本表示には、北海道・埼玉県・徳島県の[公開様式24件で2つのビューアーを比較](https://github.com/kukan-project/kukan/blob/main/docs/adr/jp/077-ichitaro-original-on-ibis-office.md)したうえで、表の罫線や複数シートの表示に優れたibisOfficeを選びました。
 
 ## 一太郎の文書をもう一度編集するために
 
@@ -32,6 +24,14 @@ status: {"label": "ソース公開中", "tone": "go"}
 rjtdを使った日本語ワープロです。文書をサーバーに送らずに開き、元のページと編集結果を見比べられます。縦書きの文章にルビを振ったり、2桁の数字を縦中横で組んだりできます。JTDとODTで保存でき、PDFにも書き出せます。
 
 一太郎とはフォントや改ページ位置、オブジェクトの配置が異なる場合があります。パスワード付きの文書には対応していません。
+
+## 公開した解析結果が他の製品でどう使われたか
+
+**ibisOffice** はOpenJTDのRFC 0003と0009を参考に、[JTDの読み込み機能](https://github.com/ibisjp/ibis-office/blob/v0.8.14/crates/ibis-jtd/src/lib.rs)を独自に実装しました。[v0.8.10から](https://github.com/ibisjp/ibis-office/issues/80#issuecomment-7256565630)一太郎文書を読み取り専用で開くことも、原本を残したままDOCXに変換して編集することもできます。
+
+**Weavon** はRust製の文書変換ツールです。開発チームは[OpenJTDを含む3つのプロジェクトの公開資料](https://github.com/weavon/weavon/blob/v0.3.3/plugins/packs/regional/NOTICE.md)を参考に、[JTDリーダー](https://github.com/weavon/weavon/blob/v0.3.3/plugins/packs/regional/src/jtd/mod.rs)を独自に実装しました。本文と文書のプロパティを読み取り、変換に使う共通の文書構造に移します。
+
+**KUKAN** はデータカタログの検索と原本表示に、それぞれ別の仕組みを採用しました。検索用の[テキスト抽出処理](https://github.com/kukan-project/kukan/blob/main/apps/worker/src/pipeline/interpret/document/legacy/jtd.ts)はRFC 0003をもとにTypeScriptで実装し、[公的機関の文書5件でrjtdと抽出結果を比較](https://github.com/kukan-project/kukan/blob/main/docs/adr/jp/051-ichitaro-text-extraction.md)しました。原本表示には、北海道・埼玉県・徳島県の[公開様式24件で2つのビューアーを比較](https://github.com/kukan-project/kukan/blob/main/docs/adr/jp/077-ichitaro-original-on-ibis-office.md)したうえで、表の罫線や複数シートの表示に優れたibisOfficeを選びました。
 
 ## ソースコードと検証資料の活用
 

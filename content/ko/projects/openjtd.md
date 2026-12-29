@@ -3,25 +3,17 @@ kind: "personal"
 tier: "featured"
 order: 10
 title: "OpenJTD · rjtd & Nihime"
-summary: "ibisOffice, Weavon, KUKAN이 활용한 이치타로 문서 형식 연구와 오픈소스 Rust 엔진"
+summary: "이치타로 문서 형식을 분석해 만든 오픈소스 Rust 엔진 rjtd와 일본어 워드프로세서 Nihime"
 role: "JTD 형식 분석, rjtd 엔진 및 Nihime 개발"
 stack: ["Rust", "WebAssembly", "CFB/OLE"]
 platforms: ["web", "desktop"]
 cover: "/projects/openjtd/editor.png"
 images: [{"src": "/projects/openjtd/editor.png", "alt": "Nihime에서 세로쓰기로 연 일본어 문서"}, {"src": "/projects/openjtd/writing-ja.png", "alt": "한자에 읽는 법을 달고 두 자리 숫자를 가로로 배치한 세로쓰기 본문"}]
 links: [{"label": "웹에서 Nihime 실행", "url": "https://openjtd.github.io/nihime/"}, {"label": "Nihime 소스", "url": "https://github.com/OpenJTD/nihime"}, {"label": "rjtd 소스", "url": "https://github.com/OpenJTD/rjtd"}, {"label": "OpenJTD 명세", "url": "https://github.com/OpenJTD/spec"}]
-metrics: [{"value": "DOCX", "label": "ibisOffice · JTD 원본을 보존하며 변환·편집"}, {"value": "Rust", "label": "Weavon · 문서 변환용 JTD 리더 구현"}, {"value": "24건", "label": "KUKAN · 미리보기 비교에 사용한 일본 지자체 서식"}]
+metrics: [{"value": "3종", "label": "rjtd가 읽는 이치타로 문서 형식 · JTD, JTT, JTTC"}, {"value": "2종", "label": "Nihime에서 편집하고 저장하는 형식 · JTD, ODT"}, {"value": "4개 환경", "label": "브라우저, Windows, macOS, Linux에서 실행"}]
 code: "EJ105"
 status: {"label": "오픈소스 공개", "tone": "go"}
 ---
-
-## 공개한 명세가 다른 제품에 쓰인 과정
-
-**ibisOffice**는 OpenJTD의 RFC 0003과 0009를 참고해 [JTD 읽기 기능](https://github.com/ibisjp/ibis-office/blob/v0.8.14/crates/ibis-jtd/src/lib.rs)을 독립적으로 구현했습니다. [v0.8.10부터](https://github.com/ibisjp/ibis-office/issues/80#issuecomment-7256565630) 사용자는 이치타로 문서를 읽기 전용으로 열거나 DOCX로 변환해 원본을 유지한 채 편집할 수 있습니다.
-
-**Weavon**은 여러 문서 형식을 변환하는 Rust 도구입니다. 개발팀은 [OpenJTD를 비롯한 세 프로젝트의 공개 자료](https://github.com/weavon/weavon/blob/v0.3.3/plugins/packs/regional/NOTICE.md)를 참고해 [JTD 리더](https://github.com/weavon/weavon/blob/v0.3.3/plugins/packs/regional/src/jtd/mod.rs)를 직접 작성했습니다. 이 리더는 본문과 문서 속성을 읽어 다른 형식으로 변환할 수 있도록 Weavon의 공통 문서 구조로 옮깁니다.
-
-**KUKAN**은 데이터 카탈로그에서 문서 검색과 원본 미리보기를 각각 어떻게 구현할지 검토했습니다. 검색용 [TypeScript 추출기](https://github.com/kukan-project/kukan/blob/main/apps/worker/src/pipeline/interpret/document/legacy/jtd.ts)는 RFC 0003을 바탕으로 만들고 [공공기관 문서 5건으로 rjtd와 추출 결과를 비교](https://github.com/kukan-project/kukan/blob/main/docs/adr/en/051-ichitaro-text-extraction.md)했습니다. 미리보기에는 홋카이도·사이타마현·도쿠시마현이 공개한 [서식 24건으로 두 뷰어를 비교한 뒤](https://github.com/kukan-project/kukan/blob/main/docs/adr/en/077-ichitaro-original-on-ibis-office.md) 표의 선과 여러 시트를 더 충실하게 표시한 ibisOffice를 채택했습니다.
 
 ## 오래된 이치타로 문서를 다시 편집하려면
 
@@ -32,6 +24,14 @@ status: {"label": "오픈소스 공개", "tone": "go"}
 rjtd를 바탕으로 만든 워드프로세서입니다. 파일을 서버로 보내지 않고 열어 원본과 편집 결과를 비교할 수 있습니다. 세로쓰기 문장에서 한자 옆에 후리가나를 달거나 두 자리 숫자만 가로로 놓을 수 있습니다. JTD와 ODT로 저장하고 PDF로 내보낼 수 있습니다.
 
 이치타로와 글꼴이나 페이지 나눔, 개체 위치가 달라질 수 있습니다. 암호로 보호된 문서는 지원하지 않습니다.
+
+## 공개한 명세가 다른 제품에 쓰인 과정
+
+**ibisOffice**는 OpenJTD의 RFC 0003과 0009를 참고해 [JTD 읽기 기능](https://github.com/ibisjp/ibis-office/blob/v0.8.14/crates/ibis-jtd/src/lib.rs)을 독립적으로 구현했습니다. [v0.8.10부터](https://github.com/ibisjp/ibis-office/issues/80#issuecomment-7256565630) 사용자는 이치타로 문서를 읽기 전용으로 열거나 DOCX로 변환해 원본을 유지한 채 편집할 수 있습니다.
+
+**Weavon**은 여러 문서 형식을 변환하는 Rust 도구입니다. 개발팀은 [OpenJTD를 비롯한 세 프로젝트의 공개 자료](https://github.com/weavon/weavon/blob/v0.3.3/plugins/packs/regional/NOTICE.md)를 참고해 [JTD 리더](https://github.com/weavon/weavon/blob/v0.3.3/plugins/packs/regional/src/jtd/mod.rs)를 직접 작성했습니다. 이 리더는 본문과 문서 속성을 읽어 다른 형식으로 변환할 수 있도록 Weavon의 공통 문서 구조로 옮깁니다.
+
+**KUKAN**은 데이터 카탈로그에서 문서 검색과 원본 미리보기를 각각 어떻게 구현할지 검토했습니다. 검색용 [TypeScript 추출기](https://github.com/kukan-project/kukan/blob/main/apps/worker/src/pipeline/interpret/document/legacy/jtd.ts)는 RFC 0003을 바탕으로 만들고 [공공기관 문서 5건으로 rjtd와 추출 결과를 비교](https://github.com/kukan-project/kukan/blob/main/docs/adr/en/051-ichitaro-text-extraction.md)했습니다. 미리보기에는 홋카이도·사이타마현·도쿠시마현이 공개한 [서식 24건으로 두 뷰어를 비교한 뒤](https://github.com/kukan-project/kukan/blob/main/docs/adr/en/077-ichitaro-original-on-ibis-office.md) 표의 선과 여러 시트를 더 충실하게 표시한 ibisOffice를 채택했습니다.
 
 ## 소스 코드와 검증 자료의 활용
 

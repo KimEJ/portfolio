@@ -3,25 +3,17 @@ kind: "personal"
 tier: "featured"
 order: 10
 title: "OpenJTD · rjtd & Nihime"
-summary: "Open research on Ichitaro files used by ibisOffice, Weavon and KUKAN, alongside the rjtd Rust engine."
+summary: "I analyzed the Ichitaro file format and built rjtd, an open-source Rust engine, and Nihime, a Japanese word processor."
 role: "Format research, rjtd engine and Nihime development"
 stack: ["Rust", "WebAssembly", "CFB/OLE"]
 platforms: ["web", "desktop"]
 cover: "/projects/openjtd/editor.png"
 images: [{"src": "/projects/openjtd/editor.png", "alt": "A Japanese document in vertical columns in Nihime"}, {"src": "/projects/openjtd/writing-ja.png", "alt": "Ruby annotations and horizontal digits within vertical text"}]
 links: [{"label": "Launch Nihime", "url": "https://openjtd.github.io/nihime/"}, {"label": "Nihime source", "url": "https://github.com/OpenJTD/nihime"}, {"label": "rjtd source", "url": "https://github.com/OpenJTD/rjtd"}, {"label": "OpenJTD specification", "url": "https://github.com/OpenJTD/spec"}]
-metrics: [{"value": "DOCX", "label": "ibisOffice · Edit a copy while preserving the JTD original"}, {"value": "Rust", "label": "Weavon · A JTD reader for document conversion"}, {"value": "24 forms", "label": "KUKAN · Local government forms used to compare viewers"}]
+metrics: [{"value": "3 formats", "label": "Ichitaro files read by rjtd · JTD, JTT and JTTC"}, {"value": "2 formats", "label": "Nihime edits and saves JTD and ODT"}, {"value": "4 platforms", "label": "Nihime runs in browsers and on Windows, macOS and Linux"}]
 code: "EJ105"
 status: {"label": "Open source", "tone": "go"}
 ---
-
-## How three projects used the published research
-
-**ibisOffice** used OpenJTD RFCs 0003 and 0009 to build its own [JTD reader](https://github.com/ibisjp/ibis-office/blob/v0.8.14/crates/ibis-jtd/src/lib.rs). [Since v0.8.10](https://github.com/ibisjp/ibis-office/issues/80#issuecomment-7256565630), users can open an Ichitaro file read-only or convert it to DOCX and edit the copy while keeping the original intact.
-
-**Weavon**, a document converter written in Rust, drew on [format descriptions from OpenJTD and two other projects](https://github.com/weavon/weavon/blob/v0.3.3/plugins/packs/regional/NOTICE.md). Its developers wrote their own [JTD reader](https://github.com/weavon/weavon/blob/v0.3.3/plugins/packs/regional/src/jtd/mod.rs) to map text and metadata into the common document model that Weavon uses for conversion.
-
-**KUKAN** took separate approaches to search and preview in its data catalog. The team based its [TypeScript text extractor](https://github.com/kukan-project/kukan/blob/main/apps/worker/src/pipeline/interpret/document/legacy/jtd.ts) on RFC 0003 and [compared its output with rjtd on five public-sector documents](https://github.com/kukan-project/kukan/blob/main/docs/adr/en/051-ichitaro-text-extraction.md). For previews, it [compared two viewers on 24 forms](https://github.com/kukan-project/kukan/blob/main/docs/adr/en/077-ichitaro-original-on-ibis-office.md) from Hokkaido, Saitama and Tokushima. It chose ibisOffice for its handling of table borders and multi-sheet documents.
 
 ## Recovering more than the words
 
@@ -32,6 +24,14 @@ Extracting plain text from an old Ichitaro document can separate a pronunciation
 Nihime is a word processor built on rjtd. You can compare the original pages with your edits without uploading the document. In vertical Japanese text, you can add pronunciation guides alongside kanji and set two digits horizontally within a column. Nihime saves JTD and ODT files and exports to PDF.
 
 Fonts, page breaks and object positions can differ from Ichitaro. Password-protected files are unsupported.
+
+## How three projects used the published research
+
+**ibisOffice** used OpenJTD RFCs 0003 and 0009 to build its own [JTD reader](https://github.com/ibisjp/ibis-office/blob/v0.8.14/crates/ibis-jtd/src/lib.rs). [Since v0.8.10](https://github.com/ibisjp/ibis-office/issues/80#issuecomment-7256565630), users can open an Ichitaro file read-only or convert it to DOCX and edit the copy while keeping the original intact.
+
+**Weavon**, a document converter written in Rust, drew on [format descriptions from OpenJTD and two other projects](https://github.com/weavon/weavon/blob/v0.3.3/plugins/packs/regional/NOTICE.md). Its developers wrote their own [JTD reader](https://github.com/weavon/weavon/blob/v0.3.3/plugins/packs/regional/src/jtd/mod.rs) to map text and metadata into the common document model that Weavon uses for conversion.
+
+**KUKAN** took separate approaches to search and preview in its data catalog. The team based its [TypeScript text extractor](https://github.com/kukan-project/kukan/blob/main/apps/worker/src/pipeline/interpret/document/legacy/jtd.ts) on RFC 0003 and [compared its output with rjtd on five public-sector documents](https://github.com/kukan-project/kukan/blob/main/docs/adr/en/051-ichitaro-text-extraction.md). For previews, it [compared two viewers on 24 forms](https://github.com/kukan-project/kukan/blob/main/docs/adr/en/077-ichitaro-original-on-ibis-office.md) from Hokkaido, Saitama and Tokushima. It chose ibisOffice for its handling of table borders and multi-sheet documents.
 
 ## Reusing code and test documents
 
