@@ -10,7 +10,7 @@ platforms: ["web", "desktop"]
 cover: "/projects/openjtd/editor.png"
 images: [{"src": "/projects/openjtd/editor.png", "alt": "Nihime에서 세로쓰기로 연 일본어 문서"}, {"src": "/projects/openjtd/writing-ja.png", "alt": "한자에 읽는 법을 달고 두 자리 숫자를 가로로 배치한 세로쓰기 본문"}]
 links: [{"label": "웹에서 Nihime 실행", "url": "https://openjtd.github.io/nihime/"}, {"label": "Nihime 소스", "url": "https://github.com/OpenJTD/nihime"}, {"label": "rjtd 소스", "url": "https://github.com/OpenJTD/rjtd"}, {"label": "OpenJTD 명세", "url": "https://github.com/OpenJTD/spec"}]
-metrics: [{"value": "4종", "label": "JTD·ODT 읽기·편집·저장, JTT·JTTC 불러오기"}, {"value": "7개", "label": "OpenJTD의 코드·명세·검증 자료를 활용한 외부 오픈소스 프로젝트"}, {"value": "4개 환경", "label": "브라우저, Windows, macOS, Linux에서 실행"}]
+metrics: [{"value": "4종", "label": "JTD·ODT 읽기·편집·저장, JTT·JTTC 불러오기"}, {"value": "12개 이상", "label": "OpenJTD의 기술과 공개 명세를 직·간접적으로 활용한 외부 오픈소스 프로젝트"}, {"value": "4개 환경", "label": "브라우저, Windows, macOS, Linux에서 실행"}]
 code: "EJ105"
 status: {"label": "오픈소스 공개", "tone": "go"}
 ---
@@ -41,3 +41,11 @@ rjtd를 바탕으로 만든 워드프로세서입니다. 파일을 서버로 보
 - [pdfcook](https://github.com/oyh1428/pdfcook)은 rjtd의 WebAssembly 모듈을 이용해 브라우저에서 JTD를 PDF로 변환하는 실험 기능을 구현했습니다.
 - [Tika-JTD](https://github.com/KHiyowa/Tika-JTD)는 OpenJTD의 코드와 분석 자료를 바탕으로 검색·RAG용 문서 파서를 Kotlin/JVM으로 구현했습니다.
 - [jtdlib](https://github.com/omote-masahito/jtdlib)는 공개한 RFC와 Rust 구현을 참고해 Python으로 독립 개발한 JTD 리더입니다.
+
+## JTD 지원을 이어받은 배포판과 도구
+
+- **ibisOffice**를 기반으로 만든 [soraneDocs](https://github.com/sorane-dev/docs/blob/sorane/docs/jtd-preview.md)는 JTD 문서의 표 배치를 개선했습니다. [Zenith Office](https://github.com/dwiwoho/Zenith-Office/blob/v0.8.10/crates/ibis-jtd/src/lib.rs)와 [XMMTR Office](https://github.com/xmmtr/ibis-office/releases/tag/v0.8.14-xmmtr.1)도 JTD 읽기 기능을 담은 자체 배포판을 내놓았습니다.
+- [EZPZ File MCP](https://github.com/ezpzfile/ezpzfile-mcp/blob/main/mcp/src/jtd.ts)는 EZPZ File JTD 엔진으로 AI 에이전트가 이치타로 문서를 읽고 Word나 PDF로 변환할 수 있게 합니다.
+- [Tika-JTD Docker](https://github.com/KHiyowa/tika-jtd-docker/blob/main/Dockerfile)는 Tika-JTD 파서를 Apache Tika 서버에 포함해 컨테이너로 실행할 수 있게 합니다.
+
+공개 라이선스와 활용 근거를 확인한 프로젝트 7개와 위 배포판·도구 5개를 합산했습니다. 단순 복제본과 중복 사례는 제외했습니다.

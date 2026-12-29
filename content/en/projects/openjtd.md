@@ -10,7 +10,7 @@ platforms: ["web", "desktop"]
 cover: "/projects/openjtd/editor.png"
 images: [{"src": "/projects/openjtd/editor.png", "alt": "A Japanese document in vertical columns in Nihime"}, {"src": "/projects/openjtd/writing-ja.png", "alt": "Ruby annotations and horizontal digits within vertical text"}]
 links: [{"label": "Launch Nihime", "url": "https://openjtd.github.io/nihime/"}, {"label": "Nihime source", "url": "https://github.com/OpenJTD/nihime"}, {"label": "rjtd source", "url": "https://github.com/OpenJTD/rjtd"}, {"label": "OpenJTD specification", "url": "https://github.com/OpenJTD/spec"}]
-metrics: [{"value": "4 formats", "label": "Open, edit and save JTD and ODT. Import JTT and JTTC."}, {"value": "7 projects", "label": "External open-source projects using OpenJTD code, research or test files"}, {"value": "4 platforms", "label": "Nihime runs in browsers and on Windows, macOS and Linux"}]
+metrics: [{"value": "4 formats", "label": "Open, edit and save JTD and ODT. Import JTT and JTTC."}, {"value": "12+", "label": "External open-source projects using OpenJTD research or code directly or through other projects"}, {"value": "4 platforms", "label": "Nihime runs in browsers and on Windows, macOS and Linux"}]
 code: "EJ105"
 status: {"label": "Open source", "tone": "go"}
 ---
@@ -41,3 +41,11 @@ Fonts, page breaks and object positions can differ from Ichitaro. Password-prote
 - [pdfcook](https://github.com/oyh1428/pdfcook) uses rjtd’s WebAssembly module for experimental JTD-to-PDF conversion in the browser.
 - [Tika-JTD](https://github.com/KHiyowa/Tika-JTD) drew on OpenJTD code and format findings to implement a Kotlin/JVM parser for search and retrieval-augmented generation.
 - [jtdlib](https://github.com/omote-masahito/jtdlib) is an independent Python reader informed by the public RFCs and Rust implementation.
+
+## Distributions and tools that carry JTD support forward
+
+- [soraneDocs](https://github.com/sorane-dev/docs/blob/sorane/docs/jtd-preview.md) built on **ibisOffice** and improved table layout in JTD documents. [Zenith Office](https://github.com/dwiwoho/Zenith-Office/blob/v0.8.10/crates/ibis-jtd/src/lib.rs) and [XMMTR Office](https://github.com/xmmtr/ibis-office/releases/tag/v0.8.14-xmmtr.1) also ship their own editions with the ibisOffice JTD reader.
+- [EZPZ File MCP](https://github.com/ezpzfile/ezpzfile-mcp/blob/main/mcp/src/jtd.ts) uses the EZPZ File JTD engine to let AI agents read Ichitaro documents and convert them to Word or PDF.
+- [Tika-JTD Docker](https://github.com/KHiyowa/tika-jtd-docker/blob/main/Dockerfile) packages the Tika-JTD parser with Apache Tika Server in a container.
+
+The count includes seven projects with verified open-source licenses and documented use of OpenJTD, plus these five distributions and tools. It excludes unchanged forks and counts each project once.

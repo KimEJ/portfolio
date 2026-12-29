@@ -10,7 +10,7 @@ platforms: ["web", "desktop"]
 cover: "/projects/openjtd/editor.png"
 images: [{"src": "/projects/openjtd/editor.png", "alt": "二姫で縦書きの文書を開いた画面"}, {"src": "/projects/openjtd/writing-ja.png", "alt": "漢字にルビを振り、2桁の数字を縦中横で組んだ本文"}]
 links: [{"label": "ブラウザーで二姫を開く", "url": "https://openjtd.github.io/nihime/"}, {"label": "二姫のソース", "url": "https://github.com/OpenJTD/nihime"}, {"label": "rjtdのソース", "url": "https://github.com/OpenJTD/rjtd"}, {"label": "OpenJTD仕様書", "url": "https://github.com/OpenJTD/spec"}]
-metrics: [{"value": "4形式", "label": "JTD・ODTは読み込み・編集・保存、JTT・JTTCは読み込みに対応"}, {"value": "7件", "label": "OpenJTDのコード・仕様・検証資料を活用した外部のオープンソースプロジェクト"}, {"value": "4環境", "label": "ブラウザー、Windows、macOS、Linuxで動作"}]
+metrics: [{"value": "4形式", "label": "JTD・ODTは読み込み・編集・保存、JTT・JTTCは読み込みに対応"}, {"value": "12件以上", "label": "OpenJTDの技術や公開仕様を直接・間接に活用した外部のオープンソースプロジェクト"}, {"value": "4環境", "label": "ブラウザー、Windows、macOS、Linuxで動作"}]
 code: "EJ105"
 status: {"label": "ソース公開中", "tone": "go"}
 ---
@@ -41,3 +41,11 @@ rjtdを使った日本語ワープロです。文書をサーバーに送らず�
 - [pdfcook](https://github.com/oyh1428/pdfcook) は、rjtdのWebAssemblyモジュールを使い、ブラウザー上でJTDをPDFに変換する実験的な機能を実装しています。
 - [Tika-JTD](https://github.com/KHiyowa/Tika-JTD) は、OpenJTDのコードと解析結果をもとに、検索やRAG向けのパーサーをKotlin/JVMで実装しています。
 - [jtdlib](https://github.com/omote-masahito/jtdlib) は、公開RFCとRust実装を参考に、Pythonで独自に開発されたJTDリーダーです。
+
+## JTD対応を引き継いだ派生版とツール
+
+- **ibisOffice** をベースにした [soraneDocs](https://github.com/sorane-dev/docs/blob/sorane/docs/jtd-preview.md) は、JTD文書の表のレイアウトを改善しました。[Zenith Office](https://github.com/dwiwoho/Zenith-Office/blob/v0.8.10/crates/ibis-jtd/src/lib.rs) と [XMMTR Office](https://github.com/xmmtr/ibis-office/releases/tag/v0.8.14-xmmtr.1) も、JTDの読み込み機能を備えた独自の配布版を公開しています。
+- [EZPZ File MCP](https://github.com/ezpzfile/ezpzfile-mcp/blob/main/mcp/src/jtd.ts) はEZPZ File JTDのエンジンを使い、AIエージェントから一太郎文書を読み込んでWordやPDFに変換できるようにしています。
+- [Tika-JTD Docker](https://github.com/KHiyowa/tika-jtd-docker/blob/main/Dockerfile) はTika-JTDパーサーを組み込んだApache Tikaサーバーをコンテナで実行できるようにしています。
+
+オープンソースライセンスと活用の根拠を確認した7件に、上記の派生版とツール5件を加えました。単純な複製や重複は除いています。
